@@ -1,0 +1,12 @@
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
+
+# SSH Keys
+terra-key-ec2
+terra-key-ec2.pub
+
+# Ansible
+Ansible/inventory.ini

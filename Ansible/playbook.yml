@@ -1,0 +1,40 @@
+- name: Configure EC2 instances and deploy website
+  hosts: all        # Run on all hosts defined in inventory
+  become: true      # Use sudo (root) for all tasks
+
+  handlers:
+    - name: restart nginx                          # Handler triggered when website content changes
+      service:
+        name: nginx
+        state: restarted                           # Restarts nginx only if notified by a task
+
+  tasks:
+
+    - name: Check if nginx is already installed
+      command: which nginx                         # Returns exit code 0 if nginx found, non-zero if not
+      register: nginx_installed                    # Save result in variable nginx_installed
+      ignore_errors: true                          # Don't fail the play if nginx is not found
+      changed_when: false                          # This task never counts as a change
+
+    - name: Enable nginx via amazon-linux-extras
+      command: amazon-linux-extras enable nginx1   # Enables nginx1 topic in Amazon Linux extras repo
+      changed_when: false                          # Treat as no change (enabling is idempotent)
+      when: nginx_installed.rc != 0                # Skip if nginx is already installed
+
+    - name: Install nginx
+      yum:
+        name: nginx                                # Package name to install
+        state: present                             # Ensure nginx is installed
+      when: nginx_installed.rc != 0                # Skip if nginx is already installed
+
+    - name: Deploy website index.html
+      template:
+        src: templates/index.html.j2               # Jinja2 HTML template file
+        dest: /usr/share/nginx/html/index.html     # Destination on the EC2 instance
+      notify: restart nginx                        # Triggers handler only if file content changed
+
+    - name: Start and enable nginx
+      service:
+        name: nginx                                # Service name to manage
+        state: started                             # Ensure nginx is running
+        enabled: true                              # Ensure nginx starts automatically on reboot

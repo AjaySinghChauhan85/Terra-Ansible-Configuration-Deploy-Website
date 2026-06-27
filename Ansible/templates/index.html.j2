@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Website</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 60px 80px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: #00c9a7;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 12px; }
+    .ip { font-size: 1rem; color: #a0c4ff; margin-bottom: 30px; font-family: monospace; }
+    p { font-size: 1.1rem; color: #cdd6f4; line-height: 1.7; }
+    .footer { margin-top: 40px; font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+    .dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      background: #00c9a7;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">&#x2714; Live</div>
+    <h1>Hello from AWS &#x1F680;</h1>
+    <div class="ip"><span class="dot"></span>{{ inventory_hostname }}</div>  <!-- Dynamic EC2 IP injected by Ansible -->
+    <p>This server was provisioned with <strong>Terraform</strong><br>and configured using <strong>Ansible</strong>.</p>
+    <div class="footer">Deployed automatically &mdash; nginx is running</div>
+  </div>
+</body>
+</html>
